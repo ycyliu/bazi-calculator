@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>八字命理计算器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>八字命理</h1>
+    <div class="subtitle">— 知命而行 · 顺势而为 —</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('calc',this)">🔮 排盘解读</button>
+    <button class="tab-btn" onclick="switchTab('fortune',this)">📅 运势分析</button>
+    <button class="tab-btn" onclick="switchTab('match',this)">💕 姻缘测算</button>
+  </div>
+
+  <!-- 排盘计算 -->
+  <div id="tab-calc" class="tab-content active">
+    <div class="card">
+      <div class="card-title"><span class="icon">📝</span> 输入出生信息</div>
+      <div class="form-row">
+        <div class="form-group"><label>出生年份</label><select id="year"></select></div>
+        <div class="form-group"><label>出生月份</label><select id="month"></select></div>
+        <div class="form-group"><label>出生日期</label><select id="day"></select></div>
+        <div class="form-group"><label>出生时辰</label>
+          <select id="hour">
+            <option value="0">子时 (23:00-01:00)</option><option value="1">丑时 (01:00-03:00)</option>
+            <option value="2">寅时 (03:00-05:00)</option><option value="3">卯时 (05:00-07:00)</option>
+            <option value="4">辰时 (07:00-09:00)</option><option value="5">巳时 (09:00-11:00)</option>
+            <option value="6" selected>午时 (11:00-13:00)</option><option value="7">未时 (13:00-15:00)</option>
+            <option value="8">申时 (15:00-17:00)</option><option value="9">酉时 (17:00-19:00)</option>
+            <option value="10">戌时 (19:00-21:00)</option><option value="11">亥时 (21:00-23:00)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>性别</label>
+          <div class="gender-row">
+            <button class="gender-btn active" onclick="setGender(this,'male')">♂ 男</button>
+            <button class="gender-btn" onclick="setGender(this,'female')">♀ 女</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="calculate()">开始排盘</button>
+    </div>
+    <div id="result-area"></div>
+  </div>
+
+  <!-- 运势分析 -->
+  <div id="tab-fortune" class="tab-content">
+    <div class="card">
+      <div class="card-title"><span class="icon">📅</span> 运势查询</div>
+      <p style="color:var(--text-muted);font-size:.9em;margin-bottom:16px">请先在「排盘解读」中输入出生信息并排盘，然后选择要查询的时间段。</p>
+      <div class="form-row">
+        <div class="form-group"><label>查询年份</label><select id="fortune-year"></select></div>
+        <div class="form-group"><label>查询类型</label>
+          <select id="fortune-type">
+            <option value="year">流年运势</option><option value="month">流月运势</option><option value="decade">大运分析</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="calcFortune()">查询运势</button>
+    </div>
+    <div id="fortune-result-area"></div>
+  </div>
+
+  <!-- 姻缘测算 -->
+  <div id="tab-match" class="tab-content">
+    <div class="card">
+      <div class="card-title"><span class="icon">💕</span> 姻缘配对</div>
+      <p style="color:var(--text-muted);font-size:.9em;margin-bottom:16px">请先在「排盘解读」中输入自己的信息并排盘，再输入对方信息进行合婚测算。</p>
+      <div class="card-title" style="font-size:1em;border:none;padding:0;margin-bottom:12px"><span class="icon">👤</span> 对方出生信息</div>
+      <div class="form-row">
+        <div class="form-group"><label>出生年份</label><select id="match-year"></select></div>
+        <div class="form-group"><label>出生月份</label><select id="match-month"></select></div>
+        <div class="form-group"><label>出生日期</label><select id="match-day"></select></div>
+        <div class="form-group"><label>出生时辰</label>
+          <select id="match-hour">
+            <option value="0">子时 (23:00-01:00)</option><option value="1">丑时 (01:00-03:00)</option>
+            <option value="2">寅时 (03:00-05:00)</option><option value="3">卯时 (05:00-07:00)</option>
+            <option value="4">辰时 (07:00-09:00)</option><option value="5">巳时 (09:00-11:00)</option>
+            <option value="6" selected>午时 (11:00-13:00)</option><option value="7">未时 (13:00-15:00)</option>
+            <option value="8">申时 (15:00-17:00)</option><option value="9">酉时 (17:00-19:00)</option>
+            <option value="10">戌时 (19:00-21:00)</option><option value="11">亥时 (21:00-23:00)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>对方性别</label>
+          <div class="gender-row">
+            <button class="gender-btn" onclick="setMatchGender(this,'male')">♂ 男</button>
+            <button class="gender-btn active" onclick="setMatchGender(this,'female')">♀ 女</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="calcMatch()">合婚测算</button>
+    </div>
+    <div id="match-result-area"></div>
+  </div>
+</div>
+<script src="bazi-data.js"></script>
+<script src="bazi-core.js"></script>
+<script src="bazi-render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
